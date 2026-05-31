@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedConnect – Encuentra tu médico ideal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #ffffff;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-700: #374151;
+    --gray-900: #111827;
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --blue-900: #1e3a8a;
+    --teal-50: #f0fdfa;
+    --teal-400: #2dd4bf;
+    --teal-500: #14b8a6;
+    --teal-600: #0d9488;
+    --green-50: #f0fdf4;
+    --green-400: #4ade80;
+    --green-500: #22c55e;
+    --green-600: #16a34a;
+    --accent: #1a5fbd;
+    --accent-light: #3b82f6;
+    --accent-pale: #eff6ff;
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'DM Serif Display', serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --shadow-xl: 0 24px 64px rgba(0,0,0,0.14), 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--gray-900);
+    background: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 0 2rem;
+    height: 72px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+  }
+  .nav.scrolled { box-shadow: var(--shadow-sm); }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--serif); font-size: 1.5rem;
+    color: var(--accent); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal-500); display: inline-block;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--gray-700); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .btn-ghost {
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+    color: var(--gray-700); background: none; border: none;
+    cursor: pointer; padding: 8px 16px; border-radius: var(--radius-sm);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { background: var(--gray-100); }
+  .btn-primary {
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+    color: var(--white); background: var(--accent);
+    border: none; cursor: pointer;
+    padding: 10px 22px; border-radius: var(--radius-md);
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 2px 8px rgba(26,95,189,0.3);
+  }
+  .btn-primary:hover { background: var(--blue-700); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; height: 100vh; min-height: 640px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: -60px;
+    background-image: url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1800&q=80');
+    background-size: cover; background-position: center;
+    will-change: transform;
+    transition: transform 0.05s linear;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(15,30,70,0.72) 0%,
+      rgba(15,40,90,0.55) 50%,
+      rgba(0,0,0,0.3) 100%
+    );
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 1.5rem;
+    max-width: 860px;
+    animation: heroFadeUp 0.9s ease both;
+  }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 500;
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 1.5rem;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal-400); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    color: var(--white); line-height: 1.1; letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--teal-400); }
+  .hero-sub {
+    font-size: 1.1rem; color: rgba(255,255,255,0.78);
+    font-weight: 400; margin-bottom: 2.5rem; max-width: 540px; margin-left: auto; margin-right: auto;
+  }
+
+  /* ─── SEARCH BOX ─── */
+  .search-box {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    padding: 8px;
+    display: flex; align-items: stretch;
+    gap: 0; max-width: 780px; margin: 0 auto;
+    border: 1px solid var(--gray-200);
+  }
+  .search-field {
+    flex: 1; padding: 12px 20px;
+    border-right: 1px solid var(--gray-200);
+    cursor: pointer; text-align: left; border-radius: 0;
+    transition: background 0.2s;
+  }
+  .search-field:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+  .search-field:hover { background: var(--gray-50); }
+  .search-field label {
+    display: block; font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--gray-900); margin-bottom: 3px;
+  }
+  .search-field input, .search-field select {
+    font-family: var(--sans); font-size: 0.875rem;
+    color: var(--gray-500); background: none; border: none;
+    outline: none; width: 100%; cursor: pointer;
+    appearance: none;
+  }
+  .search-field input::placeholder { color: var(--gray-400); }
+  .search-btn {
+    background: var(--accent); color: var(--white);
+    border: none; cursor: pointer;
+    border-radius: var(--radius-lg);
+    padding: 0 28px; font-size: 1rem;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-weight: 600;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--blue-700); transform: scale(1.02); }
+  .search-btn svg { width: 18px; height: 18px; }
+  .hero-stats {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2rem; margin-top: 2rem;
+  }
+  .hero-stat { color: rgba(255,255,255,0.85); }
+  .hero-stat strong { display: block; font-size: 1.3rem; font-weight: 600; color: var(--white); }
+  .hero-stat span { font-size: 0.8rem; }
+  .hero-divider { width: 1px; height: 32px; background: rgba(255,255,255,0.25); }
+
+  .scroll-indicator {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.6); font-size: 0.75rem; z-index: 2;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+  .scroll-indicator svg { width: 20px; height: 20px; }
+
+  /* ─── SECTION GENERIC ─── */
+  .section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1240px; margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+  .section-tag {
+    font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-tag::before {
+    content: ''; width: 24px; height: 2px;
+    background: var(--accent); display: block;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--gray-900); line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .section-title em { font-style: italic; color: var(--accent); }
+
+  /* ─── FILTERS BAR ─── */
+  .filters-section {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 1.25rem 2rem;
+    position: sticky; top: 72px; z-index: 50;
+    backdrop-filter: blur(8px);
+  }
+  .filters-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; align-items: center; gap: 12px;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 0.8rem; font-weight: 600; color: var(--gray-500);
+    white-space: nowrap;
+  }
+  .filter-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 100px; padding: 7px 16px;
+    font-family: var(--sans); font-size: 0.82rem; font-weight: 500;
+    color: var(--gray-700); cursor: pointer;
+    transition: all 0.2s; white-space: nowrap;
+    box-shadow: var(--shadow-sm);
+  }
+  .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-chip.active {
+    background: var(--accent); border-color: var(--accent);
+    color: var(--white); box-shadow: 0 2px 8px rgba(26,95,189,0.3);
+  }
+  .filter-chip svg { width: 14px; height: 14px; }
+
+  /* ─── RESULTS SECTION ─── */
+  .results-section { padding: 3rem 2rem 5rem; }
+  .results-header {
+    max-width: 1240px; margin: 0 auto 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .results-count {
+    font-size: 0.875rem; color: var(--gray-500);
+  }
+  .results-count strong { color: var(--gray-900); font-weight: 600; }
+  .sort-select {
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+    color: var(--gray-700); background: var(--white);
+    border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+    padding: 8px 12px; cursor: pointer; outline: none;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .doctors-grid {
+    max-width: 1240px; margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  /* ─── DOCTOR CARD ─── */
+  .doctor-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    overflow: hidden; cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    box-shadow: var(--shadow-sm);
+    animation: cardFadeIn 0.5s ease both;
+  }
+  .doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gray-300);
+  }
+  @keyframes cardFadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card-img-wrap {
+    position: relative; height: 200px; overflow: hidden;
+    background: var(--gray-100);
+  }
+  .card-img-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .doctor-card:hover .card-img-wrap img { transform: scale(1.06); }
+  .card-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--white); border-radius: 100px;
+    padding: 4px 10px; font-size: 0.72rem; font-weight: 600;
+    color: var(--accent); border: 1px solid var(--blue-100);
+    box-shadow: var(--shadow-sm);
+  }
+  .card-tele-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(20,184,166,0.9); backdrop-filter: blur(4px);
+    border-radius: 100px; padding: 4px 10px;
+    font-size: 0.7rem; font-weight: 600; color: var(--white);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .card-tele-badge-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--white);
+  }
+  .card-body { padding: 1.25rem; }
+  .card-specialty {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--teal-600); margin-bottom: 4px;
+  }
+  .card-name {
+    font-family: var(--serif); font-size: 1.15rem;
+    color: var(--gray-900); margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .card-location {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 0.82rem; color: var(--gray-500); margin-bottom: 12px;
+  }
+  .card-location svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .card-rating-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-stars {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 0.82rem; font-weight: 600; color: var(--gray-900);
+  }
+  .stars-icon { color: #f59e0b; font-size: 0.9rem; }
+  .card-reviews { color: var(--gray-400); font-weight: 400; }
+  .card-price { font-size: 0.82rem; color: var(--gray-500); }
+  .card-price strong { font-size: 1rem; color: var(--gray-900); font-weight: 600; }
+  .card-footer {
+    border-top: 1px solid var(--gray-100); padding-top: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .card-langs {
+    display: flex; gap: 4px; flex-wrap: wrap;
+  }
+  .lang-tag {
+    font-size: 0.68rem; font-weight: 600; color: var(--gray-500);
+    background: var(--gray-100); border-radius: 4px;
+    padding: 2px 7px; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .btn-ver-perfil {
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-pale);
+    border: 1px solid var(--blue-100); border-radius: var(--radius-sm);
+    padding: 7px 14px; cursor: pointer; white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .btn-ver-perfil:hover {
+    background: var(--accent); color: var(--white);
+    border-color: var(--accent);
+  }
+
+  /* ─── PROFILE VIEW ─── */
+  .profile-view {
+    display: none; min-height: 100vh;
+    background: var(--white);
+  }
+  .profile-view.active { display: block; }
+  .profile-back-bar {
+    position: sticky; top: 72px; z-index: 50;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0.75rem 2rem;
+  }
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--sans); font-size: 0.875rem; font-weight: 500;
+    color: var(--gray-700); background: none; border: none;
+    cursor: pointer; text-decoration: underline;
+    text-underline-offset: 3px; transition: color 0.2s;
+  }
+  .btn-back:hover { color: var(--accent); }
+  .btn-back svg { width: 16px; height: 16px; }
+
+  .profile-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 340px 180px;
+    gap: 6px; max-height: 526px; overflow: hidden;
+    border-radius: 0;
+  }
+  .gallery-main {
+    grid-row: 1 / 3; overflow: hidden;
+    background: var(--gray-100);
+  }
+  .gallery-main img, .gallery-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s; cursor: pointer;
+  }
+  .gallery-main img:hover, .gallery-thumb img:hover { transform: scale(1.03); }
+  .gallery-thumb { overflow: hidden; background: var(--gray-100); position: relative; }
+  .gallery-thumb:last-child::after {
+    content: 'Ver todas'; position: absolute; inset: 0;
+    background: rgba(0,0,0,0.4); color: var(--white);
+    font-size: 0.9rem; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-thumb:last-child:hover::after { opacity: 1; }
+
+  .profile-layout {
+    max-width: 1240px; margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .profile-main {}
+  .profile-header { margin-bottom: 2.5rem; }
+  .profile-specialty {
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--teal-600); margin-bottom: 6px;
+  }
+  .profile-name {
+    font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.4rem);
+    color: var(--gray-900); line-height: 1.15; margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .profile-meta {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 16px;
+    font-size: 0.875rem; color: var(--gray-500);
+  }
+  .profile-meta-item { display: flex; align-items: center; gap: 5px; }
+  .profile-meta-item svg { width: 15px; height: 15px; }
+  .profile-meta-item strong { color: var(--gray-900); }
+
+  .profile-section { margin-bottom: 2.5rem; }
+  .profile-section-title {
+    font-size: 1rem; font-weight: 700; color: var(--gray-900);
+    margin-bottom: 1rem; padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .profile-section-title svg { width: 18px; height: 18px; color: var(--accent); }
+
+  .profile-bio {
+    font-size: 0.95rem; color: var(--gray-700);
+    line-height: 1.75; white-space: pre-line;
+  }
+
+  .skills-grid {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .skill-pill {
+    background: var(--blue-50); color: var(--blue-700);
+    border: 1px solid var(--blue-100); border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; padding: 6px 14px;
+  }
+
+  .timeline { display: flex; flex-direction: column; gap: 16px; }
+  .timeline-item {
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 16px; align-items: start;
+  }
+  .timeline-year {
+    font-size: 0.78rem; font-weight: 600; color: var(--gray-400);
+    padding-top: 2px; text-align: right;
+  }
+  .timeline-content {
+    padding-left: 16px;
+    border-left: 2px solid var(--gray-200);
+    position: relative;
+  }
+  .timeline-content::before {
+    content: ''; position: absolute;
+    left: -5px; top: 6px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--white);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-title { font-weight: 600; color: var(--gray-900); font-size: 0.9rem; }
+  .timeline-sub { font-size: 0.82rem; color: var(--gray-500); margin-top: 2px; }
+
+  .certs-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: 12px;
+  }
+  .cert-card {
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md); padding: 14px 16px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .cert-icon {
+    width: 36px; height: 36px; border-radius: var(--radius-sm);
+    background: var(--accent-pale); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+  }
+  .cert-icon svg { width: 18px; height: 18px; color: var(--accent); }
+  .cert-name { font-size: 0.82rem; font-weight: 600; color: var(--gray-900); }
+  .cert-issuer { font-size: 0.75rem; color: var(--gray-500); margin-top: 2px; }
+
+  .social-links { display: flex; gap: 12px; }
+  .social-link {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-md); padding: 10px 16px;
+    font-size: 0.82rem; font-weight: 500; color: var(--gray-700);
+    text-decoration: none; transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); }
+  .social-link svg { width: 16px; height: 16px; }
+
+  .map-placeholder {
+    height: 240px; border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #e0f2fe 0%, #b3e5fc 100%);
+    border: 1px solid var(--gray-200);
+    overflow: hidden; position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .map-placeholder-inner {
+    text-align: center; color: var(--blue-700);
+  }
+  .map-placeholder-inner svg { width: 40px; height: 40px; margin-bottom: 8px; opacity: 0.5; }
+  .map-placeholder-inner p { font-size: 0.82rem; color: var(--gray-500); }
+  .map-address {
+    font-size: 0.9rem; color: var(--gray-700); margin-top: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .map-address svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+  /* Reviews */
+  .reviews-list { display: flex; flex-direction: column; gap: 20px; }
+  .review-card {
+    background: var(--gray-50); border-radius: var(--radius-lg);
+    padding: 1.25rem; border: 1px solid var(--gray-200);
+  }
+  .review-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.875rem; font-weight: 600; color: var(--white);
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-900); }
+  .reviewer-date { font-size: 0.75rem; color: var(--gray-400); margin-top: 1px; }
+  .review-stars { display: flex; gap: 2px; color: #f59e0b; font-size: 0.82rem; }
+  .review-text { font-size: 0.875rem; color: var(--gray-700); line-height: 1.65; }
+
+  /* ─── BOOKING WIDGET ─── */
+  .booking-widget {
+    position: sticky; top: 136px;
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: var(--radius-xl); padding: 1.75rem;
+    box-shadow: var(--shadow-lg);
+  }
+  .booking-price {
+    display: flex; align-items: baseline; gap: 6px;
+    margin-bottom: 1.5rem;
+  }
+  .booking-amount {
+    font-family: var(--serif); font-size: 2rem;
+    color: var(--gray-900); line-height: 1;
+  }
+  .booking-per { font-size: 0.85rem; color: var(--gray-500); }
+  .booking-stars {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 0.82rem; font-weight: 600; color: var(--gray-900);
+    margin-top: 4px; margin-left: auto;
+  }
+  .booking-price-row { display: flex; align-items: flex-end; justify-content: space-between; }
+
+  .booking-section-label {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--gray-500); margin-bottom: 8px;
+  }
+  .booking-calendar-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px; margin-bottom: 1rem;
+    text-align: center;
+  }
+  .cal-header {
+    font-size: 0.68rem; font-weight: 600; color: var(--gray-400);
+    text-transform: uppercase; padding: 4px 0;
+  }
+  .cal-day {
+    font-size: 0.82rem; padding: 6px 2px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: all 0.15s; border: none;
+    background: none; font-family: var(--sans); color: var(--gray-700);
+  }
+  .cal-day:hover:not(.disabled):not(.selected) { background: var(--gray-100); }
+  .cal-day.selected {
+    background: var(--accent); color: var(--white);
+    font-weight: 600; border-radius: var(--radius-sm);
+  }
+  .cal-day.today { font-weight: 700; color: var(--accent); }
+  .cal-day.disabled { color: var(--gray-300); cursor: default; }
+  .cal-month-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .cal-month-label { font-size: 0.875rem; font-weight: 600; color: var(--gray-900); }
+  .cal-nav-btn {
+    background: none; border: none; cursor: pointer;
+    color: var(--gray-500); padding: 4px; border-radius: 6px;
+    transition: background 0.2s; display: flex;
+  }
+  .cal-nav-btn:hover { background: var(--gray-100); color: var(--gray-900); }
+
+  .time-slots {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; margin-bottom: 1.5rem;
+  }
+  .time-slot {
+    font-family: var(--sans); font-size: 0.78rem; font-weight: 500;
+    color: var(--gray-700); background: var(--white);
+    border: 1px solid var(--gray-200); border-radius: var(--radius-sm);
+    padding: 8px 4px; cursor: pointer; transition: all 0.15s;
+    text-align: center;
+  }
+  .time-slot:hover:not(.unavailable) { border-color: var(--accent); color: var(--accent); }
+  .time-slot.selected { background: var(--accent); border-color: var(--accent); color: var(--white); }
+  .time-slot.unavailable { color: var(--gray-300); background: var(--gray-50); cursor: default; text-decoration: line-through; }
+
+  .booking-type-toggle {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6px; margin-bottom: 1.5rem;
+  }
+  .type-btn {
+    font-family: var(--sans); font-size: 0.8rem; font-weight: 500;
+    padding: 9px; border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200); cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center;
+    justify-content: center; gap: 5px; background: var(--white);
+    color: var(--gray-600);
+  }
+  .type-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .type-btn.active {
+    background: var(--accent-pale); border-color: var(--blue-200);
+    color: var(--accent); font-weight: 600;
+  }
+  .type-btn svg { width: 14px; height: 14px; }
+
+  .booking-divider { height: 1px; background: var(--gray-200); margin: 1.25rem 0; }
+
+  .booking-summary-row {
+    display: flex; justify-content: space-between;
+    font-size: 0.875rem; color: var(--gray-700); margin-bottom: 8px;
+  }
+  .booking-summary-row.total {
+    font-weight: 700; color: var(--gray-900);
+    font-size: 1rem; margin-top: 4px; padding-top: 12px;
+    border-top: 1px solid var(--gray-200);
+  }
+  .btn-agendar {
+    width: 100%; font-family: var(--sans); font-size: 1rem;
+    font-weight: 700; color: var(--white); background: var(--accent);
+    border: none; cursor: pointer; padding: 15px;
+    border-radius: var(--radius-lg); margin-top: 1rem;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 16px rgba(26,95,189,0.35);
+  }
+  .btn-agendar:hover { background: var(--blue-700); transform: translateY(-1px); }
+  .booking-note {
+    font-size: 0.75rem; color: var(--gray-400); text-align: center;
+    margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .booking-note svg { width: 12px; height: 12px; }
+
+  /* ─── PARALLAX SECTION ─── */
+  .parallax-section {
+    position: relative; height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .parallax-bg {
+    position: absolute; inset: -80px;
+    background-image: url('https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1800&q=80');
+    background-size: cover; background-position: center;
+    will-change: transform;
+  }
+  .parallax-overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,30,70,0.65);
+  }
+  .parallax-content {
+    position: relative; z-index: 2;
+    text-align: center; padding: 2rem;
+  }
+  .parallax-content h2 {
+    font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--white); margin-bottom: 1rem; letter-spacing: -0.02em;
+  }
+  .parallax-content h2 em { font-style: italic; color: var(--teal-400); }
+  .parallax-content p {
+    color: rgba(255,255,255,0.8); font-size: 1.05rem; max-width: 520px;
+    margin: 0 auto 2rem;
+  }
+  .btn-white {
+    font-family: var(--sans); font-size: 0.9rem; font-weight: 600;
+    color: var(--accent); background: var(--white);
+    border: none; cursor: pointer; padding: 14px 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg); transition: transform 0.2s;
+  }
+  .btn-white:hover { transform: scale(1.04); }
+
+  /* ─── HOW IT WORKS ─── */
+  .how-section { padding: 5rem 2rem; background: var(--gray-50); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 32px; max-width: 1240px; margin: 3rem auto 0;
+  }
+  .step-card {
+    text-align: center; padding: 2rem 1.5rem;
+    background: var(--white); border-radius: var(--radius-xl);
+    border: 1px solid var(--gray-200);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--accent); color: var(--white);
+    font-family: var(--serif); font-size: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+    box-shadow: 0 4px 16px rgba(26,95,189,0.3);
+  }
+  .step-title { font-weight: 700; color: var(--gray-900); margin-bottom: 0.5rem; font-size: 1rem; }
+  .step-desc { font-size: 0.875rem; color: var(--gray-500); line-height: 1.6; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--gray-900); color: var(--white);
+    padding: 3rem 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--serif); font-size: 1.8rem;
+    color: var(--white); margin-bottom: 0.75rem;
+  }
+  .footer-sub { font-size: 0.875rem; color: rgba(255,255,255,0.5); margin-bottom: 1.5rem; }
+  .footer-links {
+    display: flex; justify-content: center; gap: 2rem;
+    list-style: none; flex-wrap: wrap;
+  }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.82rem; }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 2rem; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta .btn-ghost { display: none; }
+    .search-box { flex-direction: column; border-radius: var(--radius-lg); }
+    .search-field { border-right: none; border-bottom: 1px solid var(--gray-200); }
+    .search-field:first-child { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+    .search-btn { border-radius: var(--radius-md); padding: 14px; justify-content: center; }
+    .hero-stats { gap: 1.25rem; }
+    .profile-gallery { grid-template-columns: 1fr; grid-template-rows: 260px 140px 140px; }
+    .gallery-main { grid-row: 1; }
+    .profile-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .booking-widget { position: static; margin-top: 0; }
+    .filters-inner { gap: 8px; }
+    .doctors-grid { gap: 20px; }
+    .profile-gallery { display: none; }
+    .profile-mobile-img {
+      height: 260px; overflow: hidden; background: var(--gray-100);
+    }
+    .profile-mobile-img img { width: 100%; height: 100%; object-fit: cover; }
+  }
+  @media (min-width: 769px) { .profile-mobile-img { display: none; } }
+
+  /* Notification toast */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: var(--gray-900); color: var(--white);
+    padding: 14px 20px; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl); font-size: 0.875rem; font-weight: 500;
+    display: flex; align-items: center; gap: 10px;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { width: 20px; height: 20px; color: var(--green-400); }
+
+  /* Availability indicator */
+  .availability-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green-500); display: inline-block;
+    margin-right: 5px; animation: pulse 2s infinite;
+  }
+
+  .gender-tag {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 0.72rem; color: var(--gray-500);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav" id="navbar">
+  <a class="nav-logo" href="#" onclick="showHome()">
+    Med<span style="color:var(--teal-500)">Connect</span><span class="nav-logo-dot"></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">Especialidades</a></li>
+    <li><a href="#">Telemedicina</a></li>
+    <li><a href="#">Clínicas</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-ghost">Ingresar</button>
+    <button class="btn-primary">Regístrate gratis</button>
+  </div>
+</nav>
+
+<!-- MAIN LISTING VIEW -->
+<div id="listing-view">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="hero-parallax"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        +5,200 médicos verificados en Colombia
+      </div>
+      <h1>Tu salud merece el<br>mejor <em>profesional</em></h1>
+      <p class="hero-sub">Encuentra, compara y agenda citas con los mejores especialistas médicos cerca de ti.</p>
+
+      <!-- SEARCH BOX -->
+      <div class="search-box">
+        <div class="search-field">
+          <label>Especialidad</label>
+          <input type="text" placeholder="Cardiólogo, Dermatólogo...">
+        </div>
+        <div class="search-field">
+          <label>Ubicación</label>
+          <input type="text" placeholder="Bogotá, Medellín...">
+        </div>
+        <div class="search-field" style="border-right:none;">
+          <label>Fecha</label>
+          <input type="date">
+        </div>
+        <button class="search-btn" onclick="scrollToResults()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Buscar
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>5,200+</strong><span>Médicos activos</span></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><strong>98%</strong><span>Satisfacción</span></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><strong>47</strong><span>Especialidades</span></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><strong>120K+</strong><span>Citas agendadas</span></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 10l5 5 5-5"/></svg>
+      Explorar médicos
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="section-inner">
+      <div class="section-header" style="text-align:center;">
+        <div class="section-tag" style="justify-content:center;">Proceso simple</div>
+        <h2 class="section-title">Agenda en <em>3 pasos</em></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Busca tu especialista</div>
+          <div class="step-desc">Filtra por especialidad, ubicación, precio y disponibilidad para encontrar el médico perfecto.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">Revisa su perfil</div>
+          <div class="step-desc">Consulta su formación, experiencia, reseñas reales de pacientes y fotos del consultorio.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Agenda y confirma</div>
+          <div class="step-desc">Selecciona fecha y hora. Recibe confirmación inmediata y recordatorio por WhatsApp.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <div class="step-title">Comparte tu reseña</div>
+          <div class="step-desc">Ayuda a otros pacientes calificando tu experiencia y construyendo la comunidad.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS BAR -->
+  <div class="filters-section" id="results-top">
+    <div class="filters-inner">
+      <span class="filter-label">Filtros:</span>
+      <button class="filter-chip active" onclick="toggleFilter(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Todos
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Telemedicina
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        ⭐ 4.5+
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        💰 Hasta $150.000
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        🗣️ Inglés
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        👨‍⚕️ Masculino
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        👩‍⚕️ Femenino
+      </button>
+      <button class="filter-chip" onclick="toggleFilter(this)">
+        📅 Disponible hoy
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <section class="results-section">
+    <div class="results-header">
+      <div class="results-count"><strong>248</strong> médicos disponibles en Bogotá</div>
+      <select class="sort-select">
+        <option>Ordenar por: Mejor calificación</option>
+        <option>Precio: menor a mayor</option>
+        <option>Más cercanos</option>
+        <option>Disponibilidad inmediata</option>
+      </select>
+    </div>
+    <div class="doctors-grid" id="doctors-grid"></div>
+  </section>
+
+  <!-- PARALLAX CTA -->
+  <section class="parallax-section">
+    <div class="parallax-bg" id="parallax-cta"></div>
+    <div class="parallax-overlay"></div>
+    <div class="parallax-content">
+      <h2>¿Eres médico? Únete a<br><em>MedConnect</em> hoy</h2>
+      <p>Llega a miles de pacientes, gestiona tu agenda y haz crecer tu práctica médica con nuestra plataforma.</p>
+      <button class="btn-white">Registra tu consultorio →</button>
+    </div>
+  </section>
+
+</div><!-- end listing-view -->
+
+<!-- PROFILE VIEW -->
+<div class="profile-view" id="profile-view">
+  <div class="profile-back-bar">
+    <button class="btn-back" onclick="showHome()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+      Volver a resultados
+    </button>
+  </div>
+
+  <!-- Gallery -->
+  <div class="profile-gallery" id="profile-gallery">
+    <div class="gallery-main"><img id="gallery-main-img" src="" alt="Consultorio"></div>
+    <div class="gallery-thumb"><img id="gallery-thumb-1" src="" alt=""></div>
+    <div class="gallery-thumb"><img id="gallery-thumb-2" src="" alt=""></div>
+  </div>
+  <div class="profile-mobile-img">
+    <img id="mobile-gallery-img" src="" alt="">
+  </div>
+
+  <div class="profile-layout">
+    <!-- LEFT COLUMN -->
+    <div class="profile-main">
+      <div class="profile-header">
+        <div class="profile-specialty" id="p-specialty"></div>
+        <h1 class="profile-name" id="p-name"></h1>
+        <div class="profile-meta">
+          <div class="profile-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="p-location"></span>
+          </div>
+          <div class="profile-meta-item">
+            <span style="color:#f59e0b;">★</span>
+            <strong id="p-rating"></strong>
+            <span id="p-reviews" style="color:var(--gray-400);"></span>
+          </div>
+          <div class="profile-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span id="p-experience"></span> de experiencia
+          </div>
+          <div class="profile-meta-item">
+            <span class="availability-dot"></span>
+            Disponible hoy
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Sobre el médico
+        </div>
+        <div class="profile-bio" id="p-bio"></div>
+      </div>
+
+      <!-- Skills -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Áreas de especialización
+        </div>
+        <div class="skills-grid" id="p-skills"></div>
+      </div>
+
+      <!-- Education -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Formación académica
+        </div>
+        <div class="timeline" id="p-education"></div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          Certificaciones
+        </div>
+        <div class="certs-grid" id="p-certs"></div>
+      </div>
+
+      <!-- Social -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Redes profesionales
+        </div>
+        <div class="social-links" id="p-social"></div>
+      </div>
+
+      <!-- Location -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Ubicación del consultorio
+        </div>
+        <div class="map-placeholder">
+          <div class="map-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>Mapa interactivo (Google Maps)</p>
+          </div>
+        </div>
+        <div class="map-address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="p-address"></span>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="profile-section">
+        <div class="profile-section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Reseñas de pacientes
+        </div>
+        <div class="reviews-list" id="p-reviews-list"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: BOOKING WIDGET -->
+    <div class="profile-aside">
+      <div class="booking-widget">
+        <div class="booking-price-row">
+          <div class="booking-price">
+            <span class="booking-amount" id="w-price"></span>
+            <span class="booking-per">/ consulta</span>
+          </div>
+          <div>
+            <div class="booking-stars">
+              <span style="color:#f59e0b;">★</span>
+              <span id="w-rating"></span>
+              <span style="color:var(--gray-400); font-weight:400;" id="w-reviews"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-type-toggle">
+          <button class="type-btn active" onclick="toggleType(this,'presencial')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            Presencial
+          </button>
+          <button class="type-btn" onclick="toggleType(this,'telemedicina')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6.29 6.29l1.06-1.06a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Telemedicina
+          </button>
+        </div>
+
+        <div class="booking-section-label">Selecciona una fecha</div>
+        <div class="cal-month-nav">
+          <button class="cal-nav-btn" onclick="changeMonth(-1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <span class="cal-month-label" id="cal-month-label"></span>
+          <button class="cal-nav-btn" onclick="changeMonth(1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="booking-calendar-grid" id="cal-grid"></div>
+
+        <div class="booking-section-label">Horarios disponibles</div>
+        <div class="time-slots" id="time-slots"></div>
+
+        <div class="booking-divider"></div>
+        <div class="booking-summary-row"><span>Consulta</span><span id="sum-price"></span></div>
+        <div class="booking-summary-row"><span>Tarifa de plataforma</span><span id="sum-fee"></span></div>
+        <div class="booking-summary-row total"><span>Total</span><span id="sum-total"></span></div>
+
+        <button class="btn-agendar" onclick="showToast()">Reservar cita →</button>
+        <div class="booking-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Pago seguro · Cancelación gratuita 48h antes
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end profile-view -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MedConnect<span style="color:var(--teal-400);">·</span></div>
+  <div class="footer-sub">La plataforma líder para conectar pacientes con médicos especializados</div>
+  <ul class="footer-links">
+    <li><a href="#">Acerca de</a></li>
+    <li><a href="#">Especialidades</a></li>
+    <li><a href="#">Para médicos</a></li>
+    <li><a href="#">Privacidad</a></li>
+    <li><a href="#">Términos</a></li>
+    <li><a href="#">Contacto</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 MedConnect Colombia. Todos los derechos reservados.</div>
+</footer>
+
+<div class="toast" id="toast">
+  <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  <span>¡Cita reservada exitosamente! Te enviamos un correo de confirmación.</span>
+</div>
+
+<script>
+// ─── MOCK DATA ───────────────────────────────────────────────
+const doctors = [
+  {
+    id: 1,
+    name: "Dra. Carolina Mendoza",
+    specialty: "Cardiología",
+    location: "Chapinero, Bogotá",
+    address: "Cra. 13 #85-42, Consultorio 402, Chapinero, Bogotá",
+    rating: 4.9,
+    reviews: 142,
+    price: 180000,
+    telemedicine: true,
+    gender: "F",
+    languages: ["ES","EN"],
+    experience: "14 años",
+    photo: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=800&q=80",
+      "https://images.unsplash.com/photo-1666214280557-f1b5022eb634?w=400&q=80",
+      "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&q=80"
+    ],
+    bio: `La Dra. Carolina Mendoza es cardióloga clínica certificada con más de 14 años de experiencia en el diagnóstico y tratamiento de enfermedades cardiovasculares complejas.
+
+Egresada de la Universidad de los Andes con distinción Magna Cum Laude, realizó su subespecialización en Cardiología Intervencionista en el Hospital Universitario de Madrid, España.
+
+Su enfoque terapéutico integra tecnología de punta con una medicina profundamente humanizada, priorizando la relación médico-paciente como pilar del tratamiento.`,
+    skills: ["Ecocardiografía", "Holter", "Prueba de esfuerzo", "Arritmias", "Insuficiencia cardíaca", "Hipertensión arterial", "Prevención cardiovascular"],
+    education: [
+      { year: "2010–2014", title: "Fellowship en Cardiología Intervencionista", sub: "Hospital Universitario La Paz, Madrid, España" },
+      { year: "2007–2010", title: "Especialización en Cardiología", sub: "Universidad Nacional de Colombia" },
+      { year: "2001–2007", title: "Medicina y Cirugía", sub: "Universidad de los Andes, Bogotá" }
+    ],
+    certifications: [
+      { name: "ACLS – Advanced Cardiac Life Support", issuer: "American Heart Association, 2023" },
+      { name: "Certificación Ecocardiografía ASE", issuer: "American Society of Echocardiography" },
+      { name: "Board de Cardiología", issuer: "Colegio Médico Colombiano, 2024" }
+    ],
+    social: [
+      { name: "LinkedIn", url: "#" },
+      { name: "Instagram @dra.mendoza", url: "#" }
+    ],
+    patientReviews: [
+      { name: "Juliana R.", date: "Hace 2 semanas", stars: 5, color: "#6366f1", text: "La Dra. Mendoza es increíble. Tomó el tiempo para explicarme detalladamente mi condición y el plan de tratamiento. El consultorio es muy moderno y la atención del personal también fue excelente. 100% recomendada." },
+      { name: "Tomás G.", date: "Hace 1 mes", stars: 5, color: "#14b8a6", text: "Llevaba años con palpitaciones que nadie había podido diagnosticar correctamente. Ella identificó el problema de inmediato con el Holter y diseñó un tratamiento que realmente funcionó. Extraordinaria profesional." },
+      { name: "Patricia M.", date: "Hace 6 semanas", stars: 4, color: "#f59e0b", text: "Muy buena médica, muy clara en sus explicaciones. Solo tuve que esperar un poco más de lo esperado, pero la calidad de la consulta valió cada minuto." }
+    ]
+  },
+  {
+    id: 2,
+    name: "Dr. Andrés Restrepo",
+    specialty: "Neurología",
+    location: "El Poblado, Medellín",
+    address: "Calle 10 #43E-31, Torre Médica El Poblado, Medellín",
+    rating: 4.8,
+    reviews: 98,
+    price: 220000,
+    telemedicine: true,
+    gender: "M",
+    languages: ["ES","EN","FR"],
+    experience: "11 años",
+    photo: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=800&q=80",
+      "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=400&q=80",
+      "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400&q=80"
+    ],
+    bio: `El Dr. Andrés Restrepo es neurólogo clínico con subespecialidad en Neurología del Sueño y Cefaleas, formado en las mejores instituciones de América Latina y Europa.
+
+Con publicaciones en revistas médicas internacionales y participación regular en congresos de la especialidad, el Dr. Restrepo combina la investigación científica con la práctica clínica de alta calidad.
+
+Habla español, inglés y francés, lo que le permite atender a pacientes de diversas nacionalidades que residen en Colombia.`,
+    skills: ["Electroencefalograma (EEG)", "Polisomnografía", "Migraña crónica", "Epilepsia", "Esclerosis múltiple", "Parkinson", "Neuropatías"],
+    education: [
+      { year: "2013–2015", title: "Fellow en Neurología del Sueño", sub: "Stanford Sleep Medicine Center, California, EE.UU." },
+      { year: "2010–2013", title: "Residencia en Neurología", sub: "Universidad de Antioquia, Medellín" },
+      { year: "2003–2009", title: "Medicina y Cirugía", sub: "Universidad Pontificia Bolivariana, Medellín" }
+    ],
+    certifications: [
+      { name: "Diplomado en Neurología del Sueño", issuer: "Stanford Sleep Center, 2015" },
+      { name: "Certificación ABPN – Neurología", issuer: "American Board of Psychiatry and Neurology" },
+      { name: "Especialista en Cefaleas", issuer: "Sociedad Española de Neurología" }
+    ],
+    social: [
+      { name: "LinkedIn", url: "#" },
+      { name: "ResearchGate", url: "#" }
+    ],
+    patientReviews: [
+      { name: "María F.", date: "Hace 3 semanas", stars: 5, color: "#8b5cf6", text: "Finalmente alguien que tomó mis migrañas en serio. El Dr. Restrepo hizo un diagnóstico completo y me dio un plan de tratamiento personalizado. Llevo 3 meses sin crisis severas." },
+      { name: "Carlos B.", date: "Hace 2 meses", stars: 5, color: "#06b6d4", text: "Excelente médico. Muy didáctico explicando una condición tan compleja como la epilepsia. Siempre disponible para resolver dudas por la plataforma. Muy profesional y humano." }
+    ]
+  },
+  {
+    id: 3,
+    name: "Dra. Valentina Torres",
+    specialty: "Dermatología",
+    location: "Usaquén, Bogotá",
+    address: "Av. 19 #118-30, Clínica Dermática Usaquén, Bogotá",
+    rating: 4.9,
+    reviews: 211,
+    price: 130000,
+    telemedicine: false,
+    gender: "F",
+    languages: ["ES"],
+    experience: "9 años",
+    photo: "https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1588776814546-1ffbb172d936?w=800&q=80",
+      "https://images.unsplash.com/photo-1576671081837-49000212a370?w=400&q=80",
+      "https://images.unsplash.com/photo-1527613426441-4da17471b66d?w=400&q=80"
+    ],
+    bio: `La Dra. Valentina Torres es dermatóloga clínica y oncológica con enfoque en dermatología cosmética y procedimientos estéticos avanzados.
+
+Realizó su formación de posgrado en el Hospital Universitario Germans Trias i Pujol de Barcelona, donde adquirió experticia en el diagnóstico temprano de melanoma y otras neoplasias cutáneas.
+
+Apasionada por la educación del paciente, creó una comunidad digital de más de 45.000 seguidores donde comparte información dermatológica de calidad.`,
+    skills: ["Dermatoscopia digital", "Crioterapia", "Biopsias cutáneas", "Botox y rellenos", "Tratamiento acné", "Psoriasis", "Diagnóstico melanoma"],
+    education: [
+      { year: "2015–2017", title: "Postgrado Dermatología Cosmética", sub: "Hospital Universitario Germans Trias i Pujol, Barcelona" },
+      { year: "2012–2015", title: "Especialización en Dermatología", sub: "Universidad Javeriana, Bogotá" },
+      { year: "2006–2012", title: "Medicina y Cirugía", sub: "Universidad del Rosario, Bogotá" }
+    ],
+    certifications: [
+      { name: "ILDS – International League of Dermatological Societies", issuer: "ILDS, 2022" },
+      { name: "Toxina Botulínica Nivel Avanzado", issuer: "Allergan Medical Institute, 2023" },
+      { name: "Dermatoscopia Digital Avanzada", issuer: "Sociedad Colombiana de Dermatología" }
+    ],
+    social: [
+      { name: "LinkedIn", url: "#" },
+      { name: "Instagram @dra.torres.derma", url: "#" }
+    ],
+    patientReviews: [
+      { name: "Luisa C.", date: "Hace 1 semana", stars: 5, color: "#ec4899", text: "La mejor dermatóloga que he visitado. Me atendió con mucho profesionalismo, el consultorio es impecable y los resultados del tratamiento para el acné han sido excepcionales. La recomiendo ampliamente." },
+      { name: "Daniela S.", date: "Hace 3 semanas", stars: 5, color: "#f97316", text: "Llevaba años lidiando con mi psoriasis sin resultados. La Dra. Torres me dio esperanza con un tratamiento innovador. Ya veo mejoras significativas. Es muy empática y explica todo con claridad." },
+      { name: "Pedro A.", date: "Hace 2 meses", stars: 4, color: "#10b981", text: "Muy buen diagnóstico. Puntual, ordenada y clara. El único detalle es que el estacionamiento de la clínica es reducido, pero la consulta fue excelente." }
+    ]
+  },
+  {
+    id: 4,
+    name: "Dr. Santiago Herrera",
+    specialty: "Medicina Interna",
+    location: "Laureles, Medellín",
+    address: "Cra. 76 #32A-14, Centro Médico Laureles, Medellín",
+    rating: 4.7,
+    reviews: 76,
+    price: 110000,
+    telemedicine: true,
+    gender: "M",
+    languages: ["ES","EN"],
+    experience: "18 años",
+    photo: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80",
+      "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=400&q=80",
+      "https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=400&q=80"
+    ],
+    bio: `El Dr. Santiago Herrera es internista con más de 18 años de experiencia en el diagnóstico y manejo de enfermedades crónicas complejas, diabetes, hipertensión y obesidad.
+
+Su carrera ha estado marcada por un profundo compromiso con la medicina preventiva y la detección temprana. Ha trabajado en hospitales de III nivel en Colombia y como consultor médico en Estados Unidos por 4 años.
+
+Cree firmemente en que una consulta médica de calidad cambia vidas, y dedica el tiempo necesario a cada paciente para construir un plan de salud personalizado.`,
+    skills: ["Diabetes tipo 1 y 2", "Hipertensión", "Obesidad y metabolismo", "Enfermedades autoinmunes", "Reumatología clínica", "Medicina preventiva", "Chequeos ejecutivos"],
+    education: [
+      { year: "2011–2013", title: "Observership en Medicina Interna", sub: "Johns Hopkins Hospital, Baltimore, EE.UU." },
+      { year: "2006–2009", title: "Especialización en Medicina Interna", sub: "Universidad de Antioquia, Medellín" },
+      { year: "2000–2006", title: "Medicina y Cirugía", sub: "Universidad CES, Medellín" }
+    ],
+    certifications: [
+      { name: "Certified Internist – ACP", issuer: "American College of Physicians, 2023" },
+      { name: "Diplomado Diabetes Avanzada", issuer: "Sociedad Colombiana de Endocrinología" },
+      { name: "Certificado Medicina Preventiva", issuer: "Colsanitas Medical Institute, 2024" }
+    ],
+    social: [
+      { name: "LinkedIn", url: "#" }
+    ],
+    patientReviews: [
+      { name: "Roberto M.", date: "Hace 5 días", stars: 5, color: "#0ea5e9", text: "Llevo 3 años siendo paciente del Dr. Herrera y ha transformado mi salud. Me ayudó a controlar mi diabetes tipo 2 con cambios de estilo de vida que nunca imaginé posibles. Un médico que genuinamente se preocupa." },
+      { name: "Ana G.", date: "Hace 1 mes", stars: 5, color: "#d946ef", text: "El Dr. Herrera es de esos médicos que toman el tiempo de escucharte. En la primera consulta, logró identificar una condición que otros habían pasado por alto durante años. Muy recomendado." }
+    ]
+  }
+];
+
+// ─── STATE ───────────────────────────────────────────────────
+let currentDate = new Date();
+let selectedDay = null;
+let selectedTime = null;
+let currentDoctor = null;
+
+const timeSlots = [
+  { time: "7:00 AM", available: true },
+  { time: "7:30 AM", available: false },
+  { time: "8:00 AM", available: true },
+  { time: "9:00 AM", available: true },
+  { time: "9:30 AM", available: false },
+  { time: "10:00 AM", available: true },
+  { time: "11:00 AM", available: true },
+  { time: "2:00 PM", available: true },
+  { time: "3:00 PM", available: false },
+];
+
+// ─── RENDER CARDS ────────────────────────────────────────────
+function formatPrice(p) {
+  return "$" + p.toLocaleString("es-CO");
+}
+
+function renderCards() {
+  const grid = document.getElementById("doctors-grid");
+  grid.innerHTML = "";
+  doctors.forEach((doc, i) => {
+    const card = document.createElement("div");
+    card.className = "doctor-card";
+    card.style.animationDelay = (i * 0.1) + "s";
+    card.innerHTML = `
+      <div class="card-img-wrap">
+        <img src="${doc.photo}" alt="${doc.name}" loading="lazy">
+        <span class="card-badge">${doc.specialty}</span>
+        ${doc.telemedicine ? `<span class="card-tele-badge"><span class="card-tele-badge-dot"></span>Telemedicina</span>` : ""}
+      </div>
+      <div class="card-body">
+        <div class="card-specialty">${doc.specialty}</div>
+        <div class="card-name">${doc.name}</div>
+        <div class="card-location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ${doc.location}
+        </div>
+        <div class="card-rating-row">
+          <div class="card-stars">
+            <span class="stars-icon">★</span>
+            ${doc.rating} <span class="card-reviews">(${doc.reviews} reseñas)</span>
+          </div>
+          <div class="card-price"><strong>${formatPrice(doc.price)}</strong> / cita</div>
+        </div>
+        <div class="card-footer">
+          <div class="card-langs">
+            ${doc.languages.map(l => `<span class="lang-tag">${l}</span>`).join("")}
+            <span class="gender-tag">${doc.gender === "F" ? "👩‍⚕️" : "👨‍⚕️"}</span>
+          </div>
+          <button class="btn-ver-perfil" onclick="openProfile(${doc.id}, event)">Ver perfil →</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ─── OPEN PROFILE ────────────────────────────────────────────
+function openProfile(id, event) {
+  if (event) event.stopPropagation();
+  const doc = doctors.find(d => d.id === id);
+  if (!doc) return;
+  currentDoctor = doc;
+
+  document.getElementById("listing-view").style.display = "none";
+  const pv = document.getElementById("profile-view");
+  pv.classList.add("active");
+
+  // Gallery
+  document.getElementById("gallery-main-img").src = doc.gallery[0];
+  document.getElementById("gallery-thumb-1").src = doc.gallery[1];
+  document.getElementById("gallery-thumb-2").src = doc.gallery[2];
+  document.getElementById("mobile-gallery-img").src = doc.gallery[0];
+
+  // Header
+  document.getElementById("p-specialty").textContent = doc.specialty;
+  document.getElementById("p-name").textContent = doc.name;
+  document.getElementById("p-location").textContent = doc.location;
+  document.getElementById("p-rating").textContent = doc.rating;
+  document.getElementById("p-reviews").textContent = `(${doc.reviews} reseñas)`;
+  document.getElementById("p-experience").textContent = doc.experience;
+
+  // Bio
+  document.getElementById("p-bio").textContent = doc.bio;
+
+  // Skills
+  const sg = document.getElementById("p-skills");
+  sg.innerHTML = doc.skills.map(s => `<span class="skill-pill">${s}</span>`).join("");
+
+  // Education
+  const edu = document.getElementById("p-education");
+  edu.innerHTML = doc.education.map(e => `
+    <div class="timeline-item">
+      <div class="timeline-year">${e.year}</div>
+      <div class="timeline-content">
+        <div class="timeline-title">${e.title}</div>
+        <div class="timeline-sub">${e.sub}</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Certs
+  const certs = document.getElementById("p-certs");
+  certs.innerHTML = doc.certifications.map(c => `
+    <div class="cert-card">
+      <div class="cert-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <div>
+        <div class="cert-name">${c.name}</div>
+        <div class="cert-issuer">${c.issuer}</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Social
+  const social = document.getElementById("p-social");
+  social.innerHTML = doc.social.map(s => `
+    <a class="social-link" href="${s.url}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      ${s.name}
+    </a>
+  `).join("");
+
+  // Address
+  document.getElementById("p-address").textContent = doc.address;
+
+  // Reviews
+  const rl = document.getElementById("p-reviews-list");
+  rl.innerHTML = doc.patientReviews.map(r => `
+    <div class="review-card">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="reviewer-avatar" style="background:${r.color};">${r.name.charAt(0)}</div>
+          <div>
+            <div class="reviewer-name">${r.name}</div>
+            <div class="reviewer-date">${r.date}</div>
+          </div>
+        </div>
+        <div class="review-stars">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>
+  `).join("");
+
+  // Booking widget
+  document.getElementById("w-price").textContent = formatPrice(doc.price);
+  document.getElementById("w-rating").textContent = doc.rating;
+  document.getElementById("w-reviews").textContent = `(${doc.reviews})`;
+  updatePriceSummary(doc.price);
+
+  renderCalendar();
+  renderTimeSlots();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function showHome() {
+  document.getElementById("listing-view").style.display = "block";
+  document.getElementById("profile-view").classList.remove("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ─── CALENDAR ────────────────────────────────────────────────
+function renderCalendar() {
+  const months = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+  const days = ["Lu","Ma","Mi","Ju","Vi","Sá","Do"];
+  const now = new Date();
+  const y = currentDate.getFullYear();
+  const m = currentDate.getMonth();
+
+  document.getElementById("cal-month-label").textContent = `${months[m]} ${y}`;
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = days.map(d => `<div class="cal-header">${d}</div>`).join("");
+
+  const firstDay = new Date(y, m, 1);
+  let startDow = firstDay.getDay();
+  startDow = (startDow === 0) ? 6 : startDow - 1;
+  for (let i = 0; i < startDow; i++) {
+    grid.innerHTML += `<div></div>`;
+  }
+
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateObj = new Date(y, m, d);
+    const isPast = dateObj < now && !(dateObj.toDateString() === now.toDateString());
+    const isToday = dateObj.toDateString() === now.toDateString();
+    const isSelected = selectedDay && dateObj.toDateString() === selectedDay.toDateString();
+    let cls = "cal-day";
+    if (isPast) cls += " disabled";
+    if (isToday && !isSelected) cls += " today";
+    if (isSelected) cls += " selected";
+    const onclick = isPast ? "" : `onclick="selectDay(${y},${m},${d})"`;
+    grid.innerHTML += `<button class="${cls}" ${onclick}>${d}</button>`;
+  }
+}
+
+function changeMonth(dir) {
+  currentDate.setMonth(currentDate.getMonth() + dir);
+  renderCalendar();
+}
+
+function selectDay(y, m, d) {
+  selectedDay = new Date(y, m, d);
+  renderCalendar();
+}
+
+// ─── TIME SLOTS ──────────────────────────────────────────────
+function renderTimeSlots() {
+  const container = document.getElementById("time-slots");
+  container.innerHTML = timeSlots.map(ts => {
+    let cls = "time-slot";
+    if (!ts.available) cls += " unavailable";
+    if (selectedTime === ts.time && ts.available) cls += " selected";
+    return `<button class="${cls}" ${ts.available ? `onclick="selectTime('${ts.time}')"` : "disabled"}>${ts.time}</button>`;
+  }).join("");
+}
+
+function selectTime(t) {
+  selectedTime = t;
+  renderTimeSlots();
+}
+
+// ─── PRICING ─────────────────────────────────────────────────
+function updatePriceSummary(price) {
+  const fee = Math.round(price * 0.05);
+  const total = price + fee;
+  document.getElementById("sum-price").textContent = formatPrice(price);
+  document.getElementById("sum-fee").textContent = formatPrice(fee);
+  document.getElementById("sum-total").textContent = formatPrice(total);
+}
+
+// ─── FILTERS ─────────────────────────────────────────────────
+function toggleFilter(el) {
+  const chips = el.parentElement.querySelectorAll(".filter-chip");
+  chips.forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+}
+
+function toggleType(btn, type) {
+  const btns = btn.parentElement.querySelectorAll(".type-btn");
+  btns.forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+// ─── TOAST ───────────────────────────────────────────────────
+function showToast() {
+  const t = document.getElementById("toast");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 4000);
+}
+
+// ─── SCROLL HELPERS ──────────────────────────────────────────
+function scrollToResults() {
+  document.getElementById("results-top").scrollIntoView({ behavior: "smooth" });
+}
+
+// ─── PARALLAX ────────────────────────────────────────────────
+let ticking = false;
+function onScroll() {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      const scrollY = window.pageYOffset;
+      // Hero
+      const hp = document.getElementById("hero-parallax");
+      if (hp) hp.style.transform = `translateY(${scrollY * 0.35}px)`;
+      // CTA parallax
+      const cp = document.getElementById("parallax-cta");
+      if (cp) {
+        const rect = cp.parentElement.getBoundingClientRect();
+        const offset = (window.innerHeight / 2 - rect.top) * 0.25;
+        cp.style.transform = `translateY(${offset}px)`;
+      }
+      // Nav scroll
+      const nav = document.getElementById("navbar");
+      if (scrollY > 60) nav.classList.add("scrolled");
+      else nav.classList.remove("scrolled");
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+
+window.addEventListener("scroll", onScroll, { passive: true });
+
+// ─── INIT ────────────────────────────────────────────────────
+renderCards();
+</script>
+</body>
+</html>
